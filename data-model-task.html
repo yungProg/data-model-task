@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data model task</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+        ul li {
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <h3>Data model</h3>
+    <h4>Online learning</h4>
+    <h5>Courses</h5>
+    <ul>
+        <li>title: string (present, unique)</li>
+        <li>description: text (present)</li>
+        <li>id: integer</li>
+        <li>created_at: datetime</li>
+        <li>updated_at: datetime</li>
+        <li>has_many lessons</li>
+    </ul>
+    <h5>Lessons</h5>
+    <ul>
+        <li>title: string (unique, present)</li>
+        <li>description: text (present)</li>
+        <li>id: integer</li>
+        <li>course_id: integer (present, unique)</li>
+        <li>created_at: datetime</li>
+        <li>updated_at: datetime</li>
+        <li>belongs_to course</li>
+    </ul>
+    <h4>Profile Tab</h4>
+    <h5>Users</h5>
+    <ul>
+        <li>username: string (unique, present)</li>
+        <li>email: string (unique, present)</li>
+        <li>id: integer</li>
+        <li>created_at: datetime</li>
+        <li>updated_at: datetime</li>
+        <li>has_one location</li>
+        <li>has_one personal_info</li>
+    </ul>
+    <h5>Locations</h5>
+    <ul>
+        <li>country: string (present)</li>
+        <li>state: string (present)</li>
+        <li>city: string (present)</li>
+        <li>id: integer</li>
+        <li>user_id: integer (present)created_at: datetime</li>
+        <li>updated_at: datetime</li>
+        <li>belongs_to user</li>
+    </ul>
+    <h5>Personal_info</h5>
+    <ul>
+        <li>Age: string (present)</li>
+        <li>gender: string (present)</li>
+        <li>id: integer</li>
+        <li>created_at: datetime</li>
+        <li>updated_at: datetime</li>
+        <li>user_id: integer (present)</li>
+        <li>belongs_to user</li>
+    </ul>
+    <h4>Virtual pinboard</h4>
+    <h5>Users</h5>
+    <ul>
+        <li>username: string (present, unique)</li>
+        <li>email: string (present, unique)</li>
+        <li>id: integer</li>
+        <li>created_at: datetime</li>
+        <li>updated_at: datetime</li>
+        <li>has_many pins</li>
+        <li>has_many comments</li>
+    </ul>
+    <h5>Pins</h5>
+    <ul>
+        <li>pin_url: string (present, unique)</li>
+        <li>id: integer</li>
+        <li>user_id: integer (present)</li>
+        <li>created_at: datetime</li>
+        <li>updated_at: datetime</li>
+        <li>belongs_to user</li>
+        <li>has_many comments</li>
+    </ul>
+    <h5>Comments</h5>
+    <ul>
+        <li>message: text (present)id: integer</li>
+        <li>user_id: integer (present)</li>
+        <li>pin_id: integer (present)</li>
+        <li>created_at: datetime</li>
+        <li>updated_at: datetime</li>
+        <li>belongs_to user</li>
+        <li>belongs_to pin</li>
+    </ul>
+    <h4>Hacker news</h4>
+    <h5>Submissions</h5>
+    <ul>
+        <li>link: string (present)</li>
+        <li>id: integer</li>
+        <li>user_id: integer (present)</li>
+        <li>created_at: datetime</li>
+        <li>updated_at: datetime</li>
+        <li>belongs_to user</li>
+        <li>has_many comments</li>
+    </ul>
+    <h5>Comments</h5>
+    <ul>
+        <li>message: text (present)</li>
+        <li>user_id: integer (present)</li>
+        <li>submission_id: (present)</li>
+        <li>created_at: datetime</li>
+        <li>updated_at: datetime</li>
+        <li>belongs_to user</li>
+        <li>belongs_to submission</li>
+        <li>has_many extra_comments</li>
+    </ul>
+    <h5>Extra_comments</h5>
+    <ul>
+        <li>message: text (present)</li>
+        <li>id: integer</li>
+        <li>user_id: integer (present)</li>
+        <li>comment_id: integer (present)</li>
+        <li>created_at: datetime</li>
+        <li>updated_at: datetimebelongs_to user</li>
+        <li>belongs_to comment</li>
+    </ul>
+</body>
+</html>
